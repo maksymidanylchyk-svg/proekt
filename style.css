@@ -1,0 +1,736 @@
+/* Загальні налаштування */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f5e7c8 0%, #fffaf0 55%, #f0dfba 100%);
+    color: #26352c;
+    line-height: 1.6;
+    padding-top: 70px;
+}
+
+/* Нові семантичні елементи */
+header,
+nav,
+main,
+section,
+article,
+aside,
+footer {
+    display: block;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 25px 20px;
+}
+
+.page-title {
+    color: #294936;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+/* Закріплена шапка */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: linear-gradient(100deg, #294936, #3f6b4f);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1000px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #fffaf0;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* Меню */
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    color: #fffaf0;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 5px;
+    transition: background 0.2s;
+}
+
+nav a:hover {
+    background: #294936;
+}
+
+/* Секції */
+.section {
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid #d8c9a9;
+    border-radius: 8px;
+    background: #fffaf0;
+    box-shadow: 0 4px 12px rgba(41, 73, 54, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    scroll-margin-top: 90px;
+}
+
+.section:nth-of-type(even) {
+    background: #f0dfba;
+}
+
+h2 {
+    color: #294936;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #3f6b4f;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 10px;
+}
+
+/* Довідковий блок aside */
+.info-note {
+    margin-top: 20px;
+    padding: 15px 18px;
+    background: #f5e7c8;
+    border-left: 5px solid #3f6b4f;
+    border-radius: 5px;
+    font-size: 15px;
+    font-style: italic;
+}
+
+.info-note p {
+    margin-bottom: 0;
+}
+
+/* Головне зображення */
+.main-image {
+    display: block;
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Таблиця */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffaf0;
+}
+
+th,
+td {
+    border: 1px solid #d8c9a9;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #3f6b4f;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background: #f5e7c8;
+}
+
+/* Сітка карток з ударами */
+.hits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.hit {
+    position: relative;
+    padding: 25px 20px;
+    background: #fffaf0;
+    border: 1px solid #d8c9a9;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.10);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Бейдж */
+.badge {
+    position: absolute;
+    top: -12px;
+    right: 12px;
+    padding: 4px 10px;
+    background: #c72c5b;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px #0003;
+}
+
+/* Галерея CSS Grid */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Підвал */
+footer {
+    background: #294936;
+    color: #fffaf0;
+    text-align: center;
+    padding: 25px 20px;
+}
+
+footer p {
+    margin: 0 0 5px;
+}
+
+/* Кнопка повернення нагору */
+.back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1001;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #c72c5b;
+    color: white;
+    text-decoration: none;
+    font-size: 26px;
+    border-radius: 50%;
+    box-shadow: 0 3px 8px #0003;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.back-to-top:hover {
+    background: #294936;
+    transform: translateY(-3px);
+}
+
+
+
+/* Форма зворотного зв'язку */
+#feedback > p {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+form {
+    display: block;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 25px;
+    background: #fffaf0;
+    border: 1px solid #d8c9a9;
+    border-radius: 8px;
+    box-shadow: 0 5px 14px rgba(41, 73, 54, 0.15), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group > label,
+.radio-group legend {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #294936;
+}
+
+form input:not([type="radio"]):not([type="checkbox"]),
+form select,
+form textarea {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #fff;
+    color: #26352c;
+    font: inherit;
+}
+
+form textarea {
+    resize: vertical;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: #3f6b4f;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(63, 107, 79, 0.2);
+}
+
+.radio-group {
+    border: 0;
+    padding: 0;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.choice input {
+    accent-color: #3f6b4f;
+}
+
+.choice label {
+    cursor: pointer;
+}
+
+.consent {
+    align-items: flex-start;
+}
+
+form button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 5px;
+    background: linear-gradient(110deg, #3f6b4f, #294936);
+    color: #fffaf0;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(41, 73, 54, 0.2);
+    transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+form button[type="submit"]:hover {
+    background: #294936;
+    transform: translateY(-2px);
+}
+
+form button[type="submit"]:focus-visible {
+    outline: 3px solid #c72c5b;
+    outline-offset: 3px;
+}
+
+
+/* Адаптація для телефонів */
+@media (max-width: 700px) {
+    body {
+        padding-top: 105px;
+    }
+
+    html {
+        scroll-padding-top: 115px;
+    }
+
+    .site-header {
+        height: 105px;
+    }
+
+    .header-container {
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    nav ul {
+        gap: 3px;
+    }
+
+    nav a {
+        padding: 5px;
+        font-size: 12px;
+    }
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    .page-title {
+        font-size: 24px;
+    }
+
+    .section {
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .hits,
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery img {
+        height: 240px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+}
+
+
+@media (max-width: 700px) {
+    form {
+        padding: 18px;
+    }
+}
+
+
+/* Практична робота №7: градієнти, тіні, переходи та трансформації */
+.page-title {
+    text-shadow: 1px 2px 3px rgba(41, 73, 54, 0.18);
+}
+
+.section:hover {
+    box-shadow: 0 8px 20px rgba(41, 73, 54, 0.16);
+}
+
+.hit:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 12px 22px rgba(41, 73, 54, 0.2);
+}
+
+.image-wrap {
+    overflow: hidden;
+    border-radius: 8px;
+    background: radial-gradient(circle at top left, #fffaf0, #d8c9a9);
+}
+
+.image-wrap img {
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.image-wrap:hover img {
+    transform: scale(1.07);
+    filter: saturate(1.12);
+}
+
+.main-image-wrap {
+    margin-bottom: 20px;
+}
+
+.main-image {
+    margin-bottom: 0;
+}
+
+form input:not([type="radio"]):not([type="checkbox"]),
+form select,
+form textarea {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+form button[type="submit"]:hover {
+    background: linear-gradient(110deg, #294936, #3f6b4f);
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 8px 16px rgba(41, 73, 54, 0.25);
+}
+
+form button[type="submit"]:active {
+    transform: translateY(1px) scale(0.99);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+nav a:active,
+.back-to-top:active {
+    transform: scale(0.96);
+}
+
+.badge {
+    background: linear-gradient(135deg, #c72c5b, #8f1f42);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* Практична робота №8: адаптивність */
+
+/* Гумові медіадані та захист від переповнення */
+body {
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+table {
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+}
+
+th,
+td {
+    overflow-wrap: anywhere;
+}
+
+/* Планшети та невеликі ноутбуки */
+@media screen and (max-width: 1024px) {
+    .container {
+        max-width: 100%;
+    }
+
+    .section {
+        padding: 25px 20px;
+    }
+
+    .hits,
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-title {
+        font-size: 27px;
+    }
+}
+
+/* Смартфони */
+@media screen and (max-width: 768px) {
+    body {
+        padding-top: 130px;
+    }
+
+    html {
+        scroll-padding-top: 140px;
+    }
+
+    .site-header {
+        height: auto;
+        min-height: 120px;
+    }
+
+    .header-container {
+        min-height: 120px;
+        height: auto;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 10px 14px;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    nav a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 10px;
+    }
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    .section {
+        padding: 20px 16px;
+    }
+
+    .page-title {
+        font-size: 25px;
+        overflow-wrap: anywhere;
+    }
+
+    .hits,
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .hit,
+    article {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .gallery img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+
+    form {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 18px;
+    }
+
+    .radio-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .choice {
+        flex-wrap: wrap;
+    }
+
+    form button[type="submit"] {
+        min-height: 44px;
+        width: 100%;
+    }
+
+    .back-to-top {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    th,
+    td {
+        padding: 8px 6px;
+    }
+}
+
+/* Компактні телефони */
+@media screen and (max-width: 480px) {
+    body {
+        padding-top: 135px;
+    }
+
+    html {
+        scroll-padding-top: 145px;
+    }
+
+    .header-container {
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    nav ul {
+        gap: 4px;
+    }
+
+    nav a {
+        min-height: 44px;
+        padding: 7px 8px;
+        font-size: 13px;
+    }
+
+    .page-title,
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .section {
+        padding: 16px 12px;
+    }
+
+    .container {
+        padding: 16px 10px;
+    }
+
+    form {
+        padding: 14px;
+    }
+
+    .badge {
+        position: static;
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+
+    .back-to-top {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        min-height: 40px;
+        right: 15px;
+        bottom: 15px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 6px 4px;
+    }
+}
